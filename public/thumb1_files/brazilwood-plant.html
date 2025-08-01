@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- saved from url=(0137)https://www.ugaoo.com/web-pixels@39916610we5e0769cpd60ea8dfm0090d52b/custom/web-pixel-76775556@1/sandbox/modern/products/brazilwood-plant -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Buy a premium lucky wood plant from Brazil online in India. – Ugaoo</title>
+    <script src="./s39916610we5e0769cpd60ea8dfm0090d52bm.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+analytics.subscribe('checkout_completed', (event) => {
+  const order = event.data.checkout;
+  
+  // Enhanced conversion data
+  const enhanced_conversion_data = {
+    "first_name": order.billingAddress?.firstName || '',
+    "last_name": order.billingAddress?.lastName || '',
+    "home_address": {
+      "street": order.billingAddress?.address1 || '',
+      "city": order.billingAddress?.city || '',
+      "region": order.billingAddress?.provinceCode || '',
+      "postal_code": order.billingAddress?.zip || '',
+      "country": order.billingAddress?.countryCode || ''
+    }
+  };
+  
+  if(order.email) {
+    enhanced_conversion_data.email = order.email;
+  }
+  if(order.billingAddress?.phone) {
+    enhanced_conversion_data.phone_number = order.billingAddress.phone;
+  }
+  
+  // Load Google Ads
+  const script = document.createElement('script');
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-936890365';
+  script.async = true;
+  document.head.appendChild(script);
+  
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-936890365', {'allow_enhanced_conversions': true});
+  
+  // Load GTM
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-N8B2SS');
+});
+
+});})(self.webPixelsManager.createShopifyExtend('76775556', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

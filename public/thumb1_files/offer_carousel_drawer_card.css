@@ -1,0 +1,294 @@
+.shimmer-active .fealtyx-offer-shimmer-card-offer-carousel-drawer  {
+    background: #fff;
+    padding: 12px;
+    box-shadow: 0 0 4px rgba(0,0,0,0.05);
+    margin-bottom: 12px;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 410px;  
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.shimmer-thumbnail-offer-carousel-drawer  {
+    width: 44px;
+    height: 44px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+.shimmer-line-offer-carousel-drawer  { 
+    background: #e0e0e0;
+    border-radius: 4px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+.shimmer-line-title-offer-carousel-drawer  {
+    height: 44px;
+    width: 100%;
+}
+
+.shimmer-line-subtitle-offer-carousel-drawer {
+   height: 14px;
+    width: 100%;
+}
+
+.shimmer-thumbnail-offer-carousel-drawer::before,
+.shimmer-line-offer-carousel-drawer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150px;
+    height: 100%;
+    width: 150px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/*card*/
+
+.fealtyx-offer-card-offer-carousel-drawer {
+border: 1px dashed #bfbfbf;
+background: #ffffff;
+border-radius: 8px;
+width: 100%;
+max-width: 410px;                 
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+box-sizing:border-box;
+padding-bottom: 12px;
+}
+
+.fealtyx-offer-card-offer-carousel-drawer.not-applicable {
+    background-color: #f8f8f8;
+    border: 0.5px solid #f4f4f4 !important;
+}
+ 
+/*---------header section -------------*/
+.fealtyx-main-container-header-offer-carousel-drawer{
+  display: none;
+}
+
+.fealtyx-offer-card-header-offer-carousel-drawer {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 0px;
+  padding-top: 12px;
+  padding-bottom: 8px;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin:0px;
+}
+
+.fealtyx-offer-card-header-info-offer-carousel-drawer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.fealtyx-offer-card-header-info-title-offer-carousel-drawer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: start;
+  gap: 4px;
+}
+
+.fealtyx-offer-card-header-info-subtitle-offer-carousel-drawer {
+}
+
+
+.fealtyx-offer-card-header-logo-offer-carousel-drawer {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background: transparent;
+}
+
+.fealtyx-offer-card-header-logo-offer-carousel-drawer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fealtyx-offer-card-header-text-offer-carousel-drawer {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fealtyx-secondary-colour);
+    line-height: 100%;
+    letter-spacing: 0.5%;
+    margin: 0px;
+}
+
+.fealtyx-offer-card-header-subtitle-text-offer-carousel-drawer {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2F2F2F;
+    line-height: 1;
+    margin: 0px;
+}
+
+
+/*----------------details section ---------------*/
+.fealtyx-offer-card-details-offer-carousel-drawer {
+ padding-left: 16px;
+ padding-right: 16px;
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: stretch;
+ gap: 4px;
+}
+
+.fealtyx-offer-card-details-text-offer-carousel-drawer {
+    font-size: 12px;
+    font-weight: 500;
+    color: #646464;
+    line-height: 100%;
+    letter-spacing: 0.5%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin:0px;
+}
+
+.fealtyx-offer-card-details-description-offer-carousel-drawer {
+    display: flex;
+    flex-direction: column;  
+    padding-top: 0px;
+}
+
+.fealtyx-offer-card-details-description-text-offer-carousel-drawer {
+  color: #323232;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.06px;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin:0px;
+}
+
+.fealtyx-offer-card-details-terms-btn-offer-carousel-drawer {
+  margin:0px;
+  padding-right: 0px;
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #323232;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.fealtyx-offer-card-details-terms-offer-carousel-drawer {
+  margin:0px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #444444;
+  text-decoration: none;
+}
+.fealtyx-offer-card-details-offer-carousel-drawer ul {
+  padding-left: 16px;
+  padding-top: 0px;
+}
+
+.fealtyx-offer-card-details-terms-offer-carousel-drawer li {
+  padding: 0px;
+}
+
+.fealtyx-offer-card-details-terms-icon-offer-carousel-drawer {
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin-left: 0px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+
+.fealtyx-offer-card-details-terms-icon-offer-carousel-drawer.rotate {
+  transform: rotate(180deg);
+}
+
+
+/*----------------apply section ---------------*/
+.fealtyx-offer-card-apply-offer-carousel-drawer {
+  /* border-top: 1px solid #f2f2f2; */
+  padding: 6px;
+  padding-bottom: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.fealtyx-offer-card-apply-collect-btn-offer-carousel-drawer {
+    display: block;
+    margin: 0;
+    color: #3173E3;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    padding: 0px;
+    background: transparent;
+    border:none;
+    cursor: pointer;
+}
+
+.fealtyx-offer-card-offer-carousel-drawer.collected{
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #d1d5db !important;
+}
+
+.fealtyx-offer-card-apply-collect-btn-offer-carousel-drawer.collected{
+    color: #16a34a;
+}
+
+.fealtyx-offer-card-apply-collect-text-offer-carousel-drawer {
+  color: var(--fealtyx-secondary-variant-color);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14.1px;
+  margin: 0;
+  text-align: center;
+}
+
+.fealtyx-offer-card-apply-reason-text-offer-carousel-drawer {
+    color: #AD1616;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14px;
+}
+

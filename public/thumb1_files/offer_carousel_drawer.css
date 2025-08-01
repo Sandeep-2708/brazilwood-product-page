@@ -1,0 +1,566 @@
+ .fealtyx-main-container-offer-carousel-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    display: none;
+  }
+
+  .fealtyx-main-container-offer-carousel-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 92%;
+    max-width: 450px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .fealtyx-main-container-offer-carousel-drawer.open {
+    transform: translateX(0);
+  }
+
+  .fealtyx-main-container-offer-carousel-drawer-overlay.visible {
+    display: block;
+  }
+
+
+ 
+ /* phone number container styles */
+.fealtyx-phone-number-container-offer-carousel-drawer {
+  background-image: url('https://qa-assets-cdn.fealtyx.com/shopify_app/gift_card_phone_screen_bg.png');
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: contain;
+  height: 100%;
+  width: 100%;
+  display: none;
+  text-align: center;
+  margin-top: 0px;
+  justify-content: start;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  padding-left:20px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+  padding-top: 20px;
+
+}
+
+.fealtyx-wrapper-container-header-offer-carousel-drawer .fealtyx-phone-number-container-offer-carousel-drawer {
+  background-image: none;
+}
+
+
+.fealtyx-phone-number-container-wrapper-offer-carousel-drawer {
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    opacity: 0.99;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding-top: 104px;
+    padding-bottom: 104px;
+}
+
+.fealtyx-phone-number-container-header-offer-carousel-drawer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+    border-radius: 6px 6px 0 0;
+    background: white;
+}
+
+.fealtyx-phone-number-inner-wrapper-offer-carousel-drawer{
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+}
+
+.fealtyx-phone-number-input-form-offer-carousel-drawer {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    padding: 25px 65px 25px 65px;
+    flex-direction: column;
+}
+
+@media (max-width: 440px) {
+    .fealtyx-phone-number-input-form-offer-carousel-drawer {
+        padding: 0px;
+    }
+}
+
+.fealtyx-phone-number-input-offer-carousel-drawer {
+    padding: 12px 24px 12px 28px;
+    border-radius: 8px;
+    font-size: 12px;
+    width: 100%;
+    text-align: center;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #F6F6F6;
+}
+
+.fealtyx-phone-number-input-offer-carousel-drawer:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.fealtyx-phone-number-error-offer-carousel-drawer {
+  color: #AD1616;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14.1px;
+  margin: 0;
+  padding-left: 2px;
+  padding-top: 2px;
+}
+
+.fealtyx-phone-number-container-header-text-offer-carousel-drawer {
+  color: var(--fealtyx-secondary-colour);
+  flex: 1 1 auto; 
+  white-space: normal; 
+  overflow: visible; 
+  font-size: 16px; 
+  font-weight: 600;
+  line-height: 1.4; 
+  text-overflow: ellipsis; 
+  text-transform: uppercase;
+}
+
+.fealtyx-phone-number-input-and-error-wrapper-offer-carousel-drawer {
+    width: 100%;
+    gap: 8px;
+}
+
+
+.fealtyx-phone-number-submit-button-offer-carousel-drawer {
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    padding: 8px;
+    border-radius: 4px;
+    background: var(--fealtyx-primary-colour);
+    color: white;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 40px;
+    width: 100%;
+}
+
+.fealtyx-phone-number-submit-button-content-offer-carousel-drawer {
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: white;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    width: 100%;
+}
+
+
+
+.fealtyx-circular-loader-offer-carousel-drawer{
+  width: 20px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid;
+  border-color: #fff #0000;
+  animation: l1 1s infinite;
+}
+
+@keyframes l1 {
+  to {
+    transform: rotate(0.5turn);
+  }
+}
+
+
+ /* otp container styles */
+
+ .fealtyx-otp-container-offer-carousel-drawer {
+    width: 100%;
+    display: none;
+    text-align: center;
+    margin-top: 0px;
+    justify-content: start;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+    background: #f2f2f2;
+    border-radius: 8px;
+}
+
+ .fealtyx-otp-container-wrapper-offer-carousel-drawer {
+    width: 100%;
+    max-width: 448px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.fealtyx-otp-wrapper-container-header-offer-carousel-drawer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    background: #fff;
+    padding: 8px 16px;
+    gap: 4px;
+    width: 100%;
+    border-bottom: 0.5px solid #EEE;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.fealtyx-otp-input-form-offer-carousel-drawer{
+  display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 14px;
+  position: relative;
+
+}
+
+.fealtyx-otp-input-form-header-offer-carousel-drawer {
+  color: var(--fealtyx-secondary-colour);
+text-align: center;
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: 140%; /* 22.4px */
+z-index: 10;
+}
+
+.fealtyx-otp-input-form-otp-section-offer-carousel-drawer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        z-index: 10;
+      }
+
+      .fealtyx-gift-card-blurred-bg-offer-carousel-drawer{
+        position: absolute;
+        right: 1%;
+        left: 1%;
+        z-index: 1;
+        filter: blur(8px);
+        opacity: 0.7;
+        padding: 8px;
+      }
+
+      .fealtyx-otp-input-and-error-wrapper-offer-carousel-drawer {
+        display: flex;
+    flex-direction: column;
+    gap: 8px;
+        max-width: 204px;
+      }
+
+      .fealtyx-otp-inputs-offer-carousel-drawer {
+        display: flex;
+        align-items: flex-start;
+        gap:10px;
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid #EEE;
+        background: rgba(255, 255, 255, 0.66);
+        box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.10);
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 8px;
+        border: 1px solid #f6f6f6;
+        background: white;
+        border-radius: 8px;
+        border: 1px solid #C9C9C9;
+        background: #FFF;
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 500;
+        color: #0a4c36;
+        background: transparent;
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer input:focus {
+         border: none !important;
+         outline: none !important;
+         box-shadow: none !important;
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer input::placeholder {
+        color: #646464;
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer.filled {
+        border-color: #08814c;
+      }
+
+      .fealtyx-otp-digit-offer-carousel-drawer.active {
+        border-color: #08814c;
+        box-shadow: 0 0 0 1px #08814c;
+      }
+
+      .fealtyx-otp-submit-button-offer-carousel-drawer {
+        display: flex;
+        width: 246px;
+        max-width: 100%;
+        height: 40px;
+        display:none;
+        padding: 12px 20px 12px 24px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        background: #08814c;
+        border: none;
+        cursor: pointer;
+        margin: 0 auto;
+        transition: background-color 0.2s ease;
+      }
+
+      .fealtyx-otp-submit-button-offer-carousel-drawer:hover {
+        background: #065a36;
+      }
+
+      .fealtyx-otp-submit-button-offer-carousel-drawer:active {
+        transform: translateY(1px);
+      }
+
+      .fealtyx-otp-submit-button-offer-carousel-drawer:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+      }
+
+      .fealtyx-otp-submit-button-text-offer-carousel-drawer {
+        color: #ffffff;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: 0.96px;
+        text-transform: uppercase;
+      }
+
+      .fealtyx-otp-resend-text-offer-carousel-drawer {
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        color: var(--fealtyx-secondary-colour);
+        cursor: pointer;
+      }
+
+      .fealtyx-otp-resend-text-offer-carousel-drawer.disabled {
+        color: #646464;
+        cursor: not-allowed;
+        text-decoration: none;
+      }
+
+      .fealtyx-otp-resend-text-offer-carousel-drawer:not(.disabled):hover {
+      color: #065a36;
+      }
+
+  .fealtyx-otp-error-offer-carousel-drawer {
+  color: #AD1616;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14.1px;
+  margin: 0;
+  padding-left: 2px;
+  padding-top: 2px;
+}
+
+
+
+
+/* offer container styles */
+
+.fealtyx-wrapper-container-offer-carousel-drawer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;  
+  padding: 20px;
+  overflow: auto;
+   scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+  &::-webkit-scrollbar { display: none; } /* Chrome, Safari, Opera */
+}
+
+
+/* gift card container header */
+.fealtyx-gift-card-container-offer-carousel-drawer {
+  width: 100%;
+  max-width: 410px;
+  padding: 16px 20px;
+  background: linear-gradient(270deg, #0a4d36 0%, #0d7b2b 100%);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0px;
+
+}
+
+.gift-card-container-header-section-offer-carousel-drawer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+}
+
+.gift-card-container-header-top-offer-carousel-drawer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+}
+
+.gift-card-container-header-title-offer-carousel-drawer{
+        display: flex;
+        margin-left: auto;
+        align-items: center;
+        gap: 8px;
+}
+
+.star-icon {
+        width: 27px;
+        height: 25px;
+}
+
+.gift-card-container-header-title-text-offer-carousel-drawer  {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.08px;
+        text-transform: uppercase;
+}
+
+.gift-card-container-header-info-button-offer-carousel-drawer {
+        margin-left: auto;
+        width: 20px;
+        height: 20px;
+        border-radius: 15px;
+        background: #003c28;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 400;
+        cursor: pointer;
+}
+
+.gift-card-container-header-subtitle-offer-carousel-drawer {
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.07px;
+}
+
+@media (max-width: 600px) {
+  .fealtyx-gift-card-copy-text-offer-carousel-drawer {
+    display: none;
+  }
+}
+
+
+/* offer container styles */
+
+.fealtyx-offer-container-offer-carousel-drawer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;  
+}
+
+.fealtyx-live-offer-container-offer-carousel-drawer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    justify-content: flex-start;
+    margin-top: 12px;
+}
+
+.fealtyx-live-offer-container-carousel-offer-carousel-drawer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+  scroll-snap-type: x mandatory;
+  cursor:grab;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+  &::-webkit-scrollbar { display: none; } /* Chrome, Safari, Opera */
+}
+
+.fealtyx-live-offer-container-carousel-offer-carousel-drawer.shimmer-active {
+    overflow: hidden;
+}
+
+
+.fealtyx-active-gift-card-container-offer-carousel-drawer {
+  display: flex;
+  flex-direction: column;
+}

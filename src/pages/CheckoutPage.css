@@ -1,0 +1,45 @@
+.checkout-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+}
+
+.checkout-form {
+  margin-bottom: 2rem;
+}
+
+.checkout-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.checkout-form button {
+  padding: 0.8rem;
+  font-size: 1rem;
+  background-color: #0b4f2e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.checkout-summary {
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+
+.checkout-success {
+  text-align: center;
+  padding: 3rem;
+}

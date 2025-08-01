@@ -1,0 +1,32 @@
+.about-product {
+  background-color: #ffffff;
+  padding: 2rem;
+  margin: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.about-product h2 {
+  color: #0b4f2e;
+  margin-bottom: 1rem;
+}
+
+.about-product p {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.about-product h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.about-product ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.about-product ul li {
+  margin-bottom: 0.5rem;
+}

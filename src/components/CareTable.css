@@ -1,0 +1,33 @@
+.care-table {
+  background-color: #ffffff;
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.care-table h2 {
+  color: #0b4f2e;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th {
+  background-color: #f2fdf6;
+  text-align: left;
+  padding: 12px;
+  color: #0b4f2e;
+  font-weight: bold;
+  border-bottom: 2px solid #d1e6d1;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}

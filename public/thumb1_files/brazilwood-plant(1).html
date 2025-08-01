@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- saved from url=(0137)https://www.ugaoo.com/web-pixels@39916610we5e0769cpd60ea8dfm0090d52b/custom/web-pixel-76808324@1/sandbox/modern/products/brazilwood-plant -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Buy a premium lucky wood plant from Brazil online in India. – Ugaoo</title>
+    <script src="./s39916610we5e0769cpd60ea8dfm0090d52bm.js.download"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+analytics.subscribe('checkout_completed', (event) => {
+  const order = event.data.checkout;
+  const orderNumber = order.order?.orderNumber || '';
+  const totalPrice = order.totalPrice?.amount || '0';
+  
+  // Affoyone pixel
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://p.affoyone.in/pixel?adid=63523edea5c2350e18130854&txn_id=${orderNumber}&sale_amount=${totalPrice}`;
+  iframe.width = '1';
+  iframe.height = '1';
+  iframe.frameBorder = '0';
+  iframe.scrolling = 'no';
+  document.body.appendChild(iframe);
+  
+  // iCubeswire pixel
+  const img = document.createElement('img');
+  img.src = `https://tracking.icubeswire.co/aff_a?offer_id=3650&order_id=${orderNumber}&sale_amount=${totalPrice}`;
+  img.width = '1';
+  img.height = '1';
+  document.body.appendChild(img);
+});
+
+});})(self.webPixelsManager.createShopifyExtend('76808324', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

@@ -1,0 +1,619 @@
+import {
+    closeOfferCarouselDrawer,
+    handleCollectButtonClickedEvent,
+    openOfferCarouselDrawer,
+    renderAllGiftCardsContainer,
+    renderGiftCardsContainer,
+    renderNoGiftCardsContainer,
+    renderOfferContainer,
+    renderOtpContainer,
+    renderPhoneNumberContainer,
+    renderSideDrawerHeader,
+    setAllOtpContainerError,
+    setAllOtpContainerLoadingState,
+    setAllOtpContainerResendDuration,
+    setAllPhoneNumberContainerError,
+    setAllPhoneNumberContainerLoadingState,
+    sleep
+} from "./utils.js";
+import { EVENT_NAMES } from "./constants.js";
+import { fetchActiveGiftCards, fetchLiveOffersCount, fetchShopifyCartData, sendOtp, validateOtp} from "./api.js";
+import {CookieUtils} from "./cookie_utils.js";
+import FealtyxOfferCarousel from "./offer_carousel.js";
+import FealtyxOfferCarouselDrawer from "./offer_carousel_drawer.js";
+import FealtyxOfferCarouselCartDrawer from "./offer_carousel_cart_drawer.js";
+import { initializeSentryForExtension } from "./sentryConfigLoader.js";
+import { FealtyXSentry } from "./sentry.js";
+import { SENTRY_EVENT_TYPES, SDK_NAMES } from "./sentry_constants.js";
+import {MERCHANT_CONFIG} from "./merchant_config.js";
+import GiftCardWidget from "./gift_card_widget.js";
+import { ExtensionName } from "./types.js";
+export var fealtyxOfferCarousel;
+export var fealtyxOfferCarouselDrawer;
+export var fealtyxOfferCarouselCartDrawer;
+export var giftCardWidget;
+
+// Initialize all theme extensions on page load
+document.addEventListener("DOMContentLoaded", async function () {
+    // CheckCustomerID()
+    const shopDomain = window.shopDomain;
+    // get cart data
+    const cartData = await fetchShopifyCartData()
+
+    // Initialize Sentry once for all extensions
+    initializeSentryForExtension();
+
+    FealtyXSentry.addSdkContext({
+        sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+        partner_entity_id: shopDomain,
+        page_url: typeof window !== 'undefined' ? window.location.href : 'unknown',
+        user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown',
+    });
+
+    // Start user journey tracking for Shiprocket SDK
+    FealtyXSentry.userJourney.startJourney(
+        "SHOPIFY_EXTENSION_INITIALIZED",
+        "User interacting with Shopify Extension Started...",
+          SENTRY_EVENT_TYPES.USER_JOURNEY,
+        {
+            sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+            page_url: typeof window !== 'undefined' ? window.location.href : 'unknown',
+            user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown',
+        }
+    );
+
+    initialiseExtension();
+
+    const getUrlParameter = (name) => {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    };
+
+    const fealtyxParamName = 'fealtyx';
+    const fealtyxParamValue = getUrlParameter(fealtyxParamName);
+
+    const phonenoParamName = 'ph';
+    const phonenoParamValue = getUrlParameter(phonenoParamName);
+
+    if (fealtyxParamValue !== null) {
+        if (phonenoParamValue !== null) {
+            const decodedPhoneNumber = atob(decodeURIComponent(phonenoParamValue));
+            CookieUtils.savePhoneNumber(decodedPhoneNumber);
+        }
+        FealtyXSentry.userJourney.track(
+            "DISCOUNT_LINK_OPENED",
+            "User opened the discount link",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                shopDomain: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        sessionStorage.setItem(`fealtyx-link-opened`, 'true');
+
+        const floatingActionButton = document.querySelector('.fealtyx-offer-gift-card-carousel-floating-action-button');
+
+        if (floatingActionButton) {
+            floatingActionButton.style.display = "flex";
+        }
+        openOfferCarouselDrawer()
+    }
+
+    observeCartItemsDiv()
+    observeCartFooterDiv()
+    
+    // start observing cart changes
+    observeCartChanges();
+    // check if there are any live offers
+    const liveOffersCountResponse = await fetchLiveOffersCount(shopDomain)
+    if (!liveOffersCountResponse || !liveOffersCountResponse.liveOffersCount || liveOffersCountResponse.liveOffersCount === "0") {
+        FealtyXSentry.log.warn("No live offers count found in response, disabling offer carousel extension");
+        FealtyXSentry.userJourney.track(
+            "NO_LIVE_OFFERS_COUNT_FOUND",
+            "No live offers count found in response, disabling offer carousel extension",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                shopDomain: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        fealtyxOfferCarousel.disableExtension()
+        fealtyxOfferCarouselDrawer.disableExtension()
+        fealtyxOfferCarouselCartDrawer.disableExtension()
+        return;
+    }
+
+    const savedPhoneNumber = CookieUtils.getSavedPhoneNumber()
+    if (!savedPhoneNumber || savedPhoneNumber === "") {
+        FealtyXSentry.userJourney.track(
+            "PHONE_NUMBER_NOT_SAVED",
+            "Phone number not saved, rendering phone number input container",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                partner_entity_id: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        FealtyXSentry.log.info("Phone number not saved, rendering phone number input container");
+        renderPhoneNumberContainer(cartData.total)
+        return
+    }
+
+    renderSideDrawerHeader();
+     // if phone number is saved in cookie, render offer container
+    await renderAllGiftCardsContainer(savedPhoneNumber, cartData.total)
+    await renderOfferContainer(savedPhoneNumber, cartData.total)
+    // Update user context with phone number from cookies (if any)
+    FealtyXSentry.updateUserContext();
+
+});
+
+function initialiseExtension() {
+    if (fealtyxOfferCarousel == null || !fealtyxOfferCarousel.isInitialized()) {
+        fealtyxOfferCarousel = new FealtyxOfferCarousel();
+    }
+    if (fealtyxOfferCarouselDrawer == null || !fealtyxOfferCarouselDrawer.isInitialized()) {
+        fealtyxOfferCarouselDrawer = new FealtyxOfferCarouselDrawer();
+    }
+    if (fealtyxOfferCarouselCartDrawer == null || !fealtyxOfferCarouselCartDrawer.isInitialized()) {
+        fealtyxOfferCarouselCartDrawer = new FealtyxOfferCarouselCartDrawer();
+    }
+    if (giftCardWidget == null || !giftCardWidget.isInitialized()) {
+        giftCardWidget = new GiftCardWidget();
+    }
+}
+
+
+document.addEventListener(EVENT_NAMES.PHONE_NUMBER_CHANGE_CLICKED, async () => {
+    const cartData = await fetchShopifyCartData()
+    FealtyXSentry.userJourney.track(
+        "PHONE_NUMBER_CHANGE_CLICKED",
+        "User clicked on change phone number",
+        {
+            sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+            partner_entity_id: window.shopDomain,
+        },
+        SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+    FealtyXSentry.log.info("Phone number change clicked event received");
+
+    // Render phone number input container again
+    renderPhoneNumberContainer(cartData.total);
+})
+
+// listener for phone number submtted event
+document.addEventListener(EVENT_NAMES.PHONE_NUMBER_SUBMITTED, async function(event) {  
+    const shopDomain = window.shopDomain;
+    const phoneNumber = event.detail.phoneNumber;
+    const extensionName = event.detail.extensionName;
+
+    const cartData = await fetchShopifyCartData()
+
+    if (!phoneNumber || phoneNumber === "") {
+        FealtyXSentry.userJourney.track(
+            "PHONE_NUMBER_NOT_SAVED",
+            "Phone number not saved, rendering phone number input container",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                partner_entity_id: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        FealtyXSentry.log.info("Phone number not saved, rendering phone number input container");
+        renderPhoneNumberContainer(cartData.total)
+        return
+    }
+
+    setAllPhoneNumberContainerLoadingState(true);
+    
+    // Update Sentry user context with new phone number
+    FealtyXSentry.updateUserContext();
+    
+    FealtyXSentry.userJourney.track(
+        "PHONE_NUMBER_SUBMITTED",
+        "User submitted phone number",
+        {
+            sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+            partner_entity_id: shopDomain,
+            phone_number: phoneNumber
+        },
+        SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+    FealtyXSentry.log.info("Phone number submitted event received", { phoneNumber: phoneNumber });
+
+    CookieUtils.removeSavedOtpAuthToken();
+    CookieUtils.removeLastOtpSentAt();
+
+ 
+    try {
+        const giftCardsResp = await fetchActiveGiftCards(phoneNumber, shopDomain, "")
+        if (giftCardsResp && giftCardsResp.giftCards && giftCardsResp.giftCards.length > 0) {
+
+        if (giftCardsResp.actions.find(action => action === "ACTION_OPT_AUTHENTICATION")){  
+
+            // send otp only if the user has gift cards
+        if (extensionName === ExtensionName.OFFER_CAROUSEL_DRAWER){
+            await checkLastSentAndSendOtp();
+        }
+        renderOtpContainer(giftCardsResp.giftCards[0])
+        }else{
+             await renderGiftCardsContainer(giftCardsResp.giftCards, cartData.total);
+        }
+        }else{
+            await renderNoGiftCardsContainer(phoneNumber,cartData.total)
+        }
+        
+    } catch (error) {
+        
+
+        let errorMessage = "Something went wrong. Please try again.";
+        // specific error messages
+        if (error.name === 'SEND_OTP_REQUEST_EXHAUSTED') {
+            errorMessage = error.message;
+        } 
+        setAllPhoneNumberContainerError(errorMessage);
+        return
+    }
+    finally{
+        setAllPhoneNumberContainerLoadingState(false);
+
+    }
+    
+    renderSideDrawerHeader();
+
+    await renderOfferContainer(phoneNumber, cartData.total)
+    setAllPhoneNumberContainerLoadingState(false);
+
+
+});
+
+
+export async function checkLastSentAndSendOtp(){
+        const shopDomain = window.shopDomain;
+        const phoneNumber = CookieUtils.getSavedPhoneNumber();
+        const lastOtpSentAt = CookieUtils.getLastOtpSentAt();
+        const currentTime = new Date().getTime();
+        const tenMinutesInMs = 10 * 60 * 1000; // 10 minutes in milliseconds
+
+        if (!phoneNumber || phoneNumber === "") {
+            return;
+        }
+
+    // Check if last OTP was sent more than 10 minutes ago or if it's the first time
+        if (!lastOtpSentAt || (currentTime - lastOtpSentAt) > tenMinutesInMs) {
+        try {
+            const res = await sendOtp(phoneNumber, shopDomain);            
+            // Save the necessary data
+            CookieUtils.saveOtpAuthToken(res.authToken);
+            CookieUtils.saveOtpResendDuration(res.resendRequestDuration);
+            CookieUtils.saveLastOtpSentAt(currentTime); 
+            setAllOtpContainerResendDuration(res.resendRequestDuration);
+        } catch (error) {
+            
+         
+        }
+        } else {
+        }
+}
+
+
+// listener for phone number submtted event
+document.addEventListener(EVENT_NAMES.OFFER_COLLECT_BUTTON_CLICKED ,async function(event) {  
+
+  const offerId = event.detail.offerId
+  const mappingId = event.detail.mappingId
+  const extensionName = event.detail.extensionName
+
+  const savedPhoneNumber = CookieUtils.getSavedPhoneNumber()
+    if (!savedPhoneNumber || savedPhoneNumber === "") {
+        const cartData = await fetchShopifyCartData()
+
+        FealtyXSentry.userJourney.track(
+            "PHONE_NUMBER_NOT_SAVED",
+            "Phone number not saved, rendering phone number input container",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                partner_entity_id: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        FealtyXSentry.log.info("Phone number not saved, rendering phone number input container");
+        renderPhoneNumberContainer(cartData.total)
+        return
+    }
+
+  FealtyXSentry.userJourney.track(
+      "OFFER_COLLECT_BUTTON_CLICKED",
+      "User clicked on collect button for offer",
+      {
+          sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+          partner_entity_id: window.shopDomain,
+          offer_id: offerId,
+          mapping_id: mappingId,
+          extension_type: extensionName
+      },
+      SENTRY_EVENT_TYPES.USER_JOURNEY
+  );
+  FealtyXSentry.log.info("Offer collect button clicked event received", { offerId: offerId, mappingId: mappingId, extensionName: extensionName });
+
+  await handleCollectButtonClickedEvent(extensionName, savedPhoneNumber, offerId, mappingId)
+   
+});
+
+
+document.addEventListener(EVENT_NAMES.SHOPIFY_CART_UPDATED ,async function(event) {  
+    const cartData = await fetchShopifyCartData()
+  
+  const savedPhoneNumber = CookieUtils.getSavedPhoneNumber()
+  if (!savedPhoneNumber || savedPhoneNumber === "") {
+        renderPhoneNumberContainer(cartData.total)
+        return
+  }
+  FealtyXSentry.userJourney.track(
+      "SHOPIFY_CART_UPDATED",
+      "Shopify cart updated event received",
+      {
+          sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+          partner_entity_id: window.shopDomain,
+          phone_number: savedPhoneNumber
+      },
+      SENTRY_EVENT_TYPES.USER_JOURNEY
+  );
+  FealtyXSentry.log.info("Shopify cart updated event received", { phoneNumber: savedPhoneNumber });
+  renderSideDrawerHeader();
+
+   await renderAllGiftCardsContainer(savedPhoneNumber, cartData.total)
+   await renderOfferContainer(savedPhoneNumber, cartData.total)
+
+});
+
+function observeCartChanges() {
+    const cartObserver = new PerformanceObserver((list) => {
+      list.getEntries().forEach((entry) => {
+        const isValidRequestType = ["xmlhttprequest", "fetch"].includes(
+          entry.initiatorType
+        );
+        const isCartChangeRequest = /\/cart\//.test(entry.name);
+        if (isValidRequestType && isCartChangeRequest) {
+         // publish event
+          sendCartUpdatedEvent();
+        }
+      });
+    });
+    cartObserver.observe({ entryTypes: ["resource"] });
+}
+
+function sendCartUpdatedEvent() {
+    const event = new CustomEvent(EVENT_NAMES.SHOPIFY_CART_UPDATED, null);
+    document.dispatchEvent(event);
+}
+
+document.addEventListener(EVENT_NAMES.OFFER_CAROUSEL_CLOSE_CLICKED, () => {
+    FealtyXSentry.userJourney.track(
+        "OFFER_CAROUSEL_CLOSE_CLICKED",
+        "User closed the offer carousel",
+        {
+            sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+            partner_entity_id: window.shopDomain,
+        },
+        SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+    FealtyXSentry.log.info("Offer carousel close clicked event received");
+    // Render phone number input container again
+    closeOfferCarouselDrawer();
+})
+
+document.addEventListener(EVENT_NAMES.VIEW_ALL_CLICKED, () => {
+    FealtyXSentry.userJourney.track(
+        "VIEW_ALL_CLICKED",
+        "User clicked on view all offers",
+        {
+            sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+            partner_entity_id: window.shopDomain,
+        },
+        SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+    FealtyXSentry.log.info("View All clicked event received");
+    // Render phone number input container again
+    openOfferCarouselDrawer();
+})
+
+// add observer on cartItemsParentDivName if cartItemsDivName is added publish cart updated event
+function observeCartItemsDiv() {
+    const cartItemsParentDivName = MERCHANT_CONFIG[window?.shopDomain]?.cartItemsParentDivName
+    if (!cartItemsParentDivName || cartItemsParentDivName === "") {
+        return;
+    }
+    const cartItemsDivName = MERCHANT_CONFIG[window?.shopDomain]?.cartItemsDivName || "";
+    if (!cartItemsDivName || cartItemsDivName === "") {
+        
+        return;
+    }
+
+    const cartItemsParentDiv = document.querySelector(`${cartItemsParentDivName}`);
+    if (!cartItemsParentDiv) {
+        
+        return;
+    }
+
+    var sleeping = false
+
+    const observer = new MutationObserver(async (mutations) => {
+        if (fealtyxOfferCarouselCartDrawer == null || !fealtyxOfferCarouselCartDrawer.isInitialized()) {
+            return
+        }
+        var cartItemsDivFound = false
+
+        mutations.forEach((mutation) => {
+            const fealtyxCartDrawer = document.querySelector('.fealtyx-main-container-offer-carousel-cart-drawer')
+            if (fealtyxCartDrawer) {
+                return
+            }
+            const cartItemsDiv = document.querySelector(cartItemsDivName);
+            if (cartItemsDiv) {
+                cartItemsDivFound = true;
+            }
+        });
+        if (cartItemsDivFound) {
+            if (!sleeping) {
+                sleeping = true
+                sendCartUpdatedEvent()
+                await sleep(100)
+                sleeping = false
+            }
+
+        }
+    });
+
+    observer.observe(cartItemsParentDiv, { childList: true, subtree: true });
+}
+
+function observeCartFooterDiv() {
+
+    const cartItemsParentDivName = MERCHANT_CONFIG[window?.shopDomain]?.cartItemsParentDivName
+    if (!cartItemsParentDivName || cartItemsParentDivName === "") {
+        return;
+    }
+    const cartFooterDivName = MERCHANT_CONFIG[window?.shopDomain]?.cartFooterDivClassName || "";
+    if (!cartFooterDivName || cartFooterDivName === "") {
+        
+        return;
+    }
+
+    const cartItemsParentDiv = document.querySelector(`${cartItemsParentDivName}`);
+    if (!cartItemsParentDiv) {
+        
+        return;
+    }
+    var sleeping = false
+    const observer = new MutationObserver(async (mutations) => {
+        if (fealtyxOfferCarouselCartDrawer == null || !fealtyxOfferCarouselCartDrawer.isInitialized()) {
+            return
+        }
+
+        var cartFooterDivFound = false
+        mutations.forEach((mutation) => {
+            const fealtyxCartGiftCardWidget = document.querySelector('.fealtyx-gift-card-container-offer-carousel-cart-drawer')
+            if (fealtyxCartGiftCardWidget) {
+                return
+            }
+            const cartFooterDiv = document.querySelector(cartFooterDivName);
+            if (cartFooterDiv) {
+                cartFooterDivFound = true;
+            }
+        });
+        if (cartFooterDivFound) {
+            if (!sleeping) {
+                sleeping = true
+                sendCartUpdatedEvent()
+                await sleep(100)
+                sleeping = false
+            }
+        }
+    });
+
+    observer.observe(cartItemsParentDiv, { childList: true, subtree: true });
+}
+
+
+document.addEventListener(EVENT_NAMES.OTP_SUBMITTED, async (event) => {
+  const cartData = await fetchShopifyCartData()
+
+  FealtyXSentry.userJourney.track(
+    "OTP_SUBMITTED",
+    "User submitted OTP",
+    {
+    sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+    partner_entity_id: window.shopDomain,
+    },
+    SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+    FealtyXSentry.log.info("otp submit event received");
+    
+  setAllOtpContainerLoadingState(true);
+  setAllOtpContainerLoadingState(true);  
+
+  const otpAuthToken = CookieUtils.getSavedOtpAuthToken();
+  const phoneNumber = CookieUtils.getSavedPhoneNumber();
+
+      if (!phoneNumber || phoneNumber === "") {
+        FealtyXSentry.userJourney.track(
+            "PHONE_NUMBER_NOT_SAVED",
+            "Phone number not saved, rendering phone number input container",
+            {
+                sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+                partner_entity_id: shopDomain,
+            },
+            SENTRY_EVENT_TYPES.USER_JOURNEY
+        );
+        FealtyXSentry.log.info("Phone number not saved, rendering phone number input container");
+        renderPhoneNumberContainer(cartData.total)
+        return
+    }
+
+  // call verify otp api, and save auth token
+    try {
+        const res = await validateOtp(phoneNumber, event.detail.otp, otpAuthToken, shopDomain);
+        CookieUtils.saveOtpAuthToken(res.authToken); 
+    } catch (error) {
+    // Default error message
+    let errorMessage = "Something went wrong. Please try again.";
+    // specific error messages
+    if (error.name === 'ERROR_OTP_EXPIRED') {
+        errorMessage = error.message;
+    } else if (error.name === 'ERROR_INVALID_OTP') {
+        errorMessage = error.message;
+    } else if (error.name === 'ERROR_MAX_OTP_TRIES_EXCEEDED') {
+        errorMessage = error.message;
+    }
+    
+        setAllOtpContainerError(errorMessage);
+        
+        return
+    } finally {
+        setAllOtpContainerLoadingState(false);
+    }
+
+  renderSideDrawerHeader();
+  await renderAllGiftCardsContainer(phoneNumber, cartData.total)
+  await renderOfferContainer(phoneNumber,cartData.total)
+})
+
+document.addEventListener(EVENT_NAMES.OTP_RESEND, async (event) => {
+  FealtyXSentry.userJourney.track(
+    "OTP_RESEND",
+    "User requested to resend OTP",
+    {
+    sdk_name: SDK_NAMES.SHOPIFY_EXTENSION,
+    partner_entity_id: window.shopDomain,
+    },
+    SENTRY_EVENT_TYPES.USER_JOURNEY
+    );
+  FealtyXSentry.log.info("otp resend event received");
+
+  const shopDomain = window.shopDomain;
+  const phoneNumber = CookieUtils.getSavedPhoneNumber();
+     // send otp
+    try {
+        const res = await sendOtp(phoneNumber, shopDomain);
+        CookieUtils.saveOtpAuthToken(res.authToken); 
+        CookieUtils.saveOtpResendDuration(res.resendRequestDuration);
+        setAllOtpContainerResendDuration(res.resendRequestDuration);
+
+    } catch (error) {
+        
+         // Default error message
+        let errorMessage = "Something went wrong. Please try again.";
+        // specific error messages
+        if (error.name === 'SEND_OTP_REQUEST_EXHAUSTED') {
+            errorMessage = "Too many attempts. Please try again later.";
+        } 
+
+
+        setAllOtpContainerError(errorMessage);
+        
+        return
+    }
+
+
+})

@@ -1,0 +1,23 @@
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background-color: #eafae6;
+  padding: 1rem 2rem;
+  border-top: 1px solid #d0e7ce;
+  border-bottom: 1px solid #d0e7ce;
+}
+
+.feature {
+  flex: 1 1 200px;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+    text-align: center;
+  }
+}
